@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Glass Theme */
+  --bg-app: #050505;
+  --bg-sidebar: #0a0a0a;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+  
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-highlight: rgba(255, 255, 255, 0.15);
+  
+  --color-text-main: #ffffff;
+  --color-text-muted: #a1a1aa;
+  
+  --accent-primary: #8b5cf6; /* Violet */
+  --accent-glow: rgba(139, 92, 246, 0.3);
+
+  --sidebar-width: 260px;
+  --player-height: 90px;
+  --titlebar-height: 32px;
+}
+
+@theme {
+  --color-violet-600: #7c3aed;
+  --color-indigo-600: #4f46e5;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--color-text-main);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* App-like container */
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Custom Utilities */
+.glass-panel {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.nav-drag {
+  -webkit-app-region: drag;
+}
+
+/* Scrollbar polished */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Force hide Next.js Dev Indicator */
+nextjs-portal, [data-nextjs-toast] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
